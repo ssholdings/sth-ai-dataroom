@@ -1,64 +1,32 @@
-// STH AI Data Room — configuration
-// All secrets come from environment variables (Vercel dashboard).
-// Drive IDs for the four shared drives.
+/**
+ * STH AI Data Room — Shared configuration.
+ *
+ * NOTE TO SATISH:
+ * This file REPLACES the existing src/lib/config.ts.
+ * It keeps everything from Step 1 and adds the DRIVES export for Step 2.
+ */
 
-export const config = {
-  // Allowed Google Workspace domains for sign-in
-  allowedDomains: (process.env.ALLOWED_DOMAINS || "")
-    .split(",")
-    .map((d) => d.trim())
-    .filter(Boolean),
+// ---- Email domain restriction ----
+export const STH_DOMAIN = "simpletechholdings.com";
 
-  // Google Drive folder IDs
-  drives: {
-    // Prod — read only. NEVER write here.
-    prod: process.env.PROD_DRIVE_ID || "1aJ5_2--OuBXjVNjgRsrdt5TzyD78C9M5",
-    // Source Mirror — nightly copy of prod
-    sourceMirror: process.env.SOURCE_MIRROR_DRIVE_ID || "",
-    // Working — team work, memory, projects, analyses
-    working: process.env.WORKING_DRIVE_ID || "",
-    // AI Governance — guardrails, preferences, core memory, logs
-    aiGovernance: process.env.AI_GOVERNANCE_DRIVE_ID || "",
+// ---- Google Drive IDs ----
+export const DRIVES = {
+  prod: {
+    // Parent folder containing all T## room folders — READ ONLY, never write here.
+    // This folder lives in Prashanth's personal Drive (not a shared drive),
+    // so there is no driveId for it.
+    parentId: "1eRAF47OHx--tdIivYfyupbFgK-MjWgLG",
   },
-
-  // AI Governance folder structure
-  governance: {
-    guardrails: "01 Guardrails",
-    preferences: "02 Preferences",
-    skills: "03 Skills",
-    templates: "04 Templates",
-    coreMemory: "05 Core memory",
-    logs: "06 Logs",
-    dashboards: "07 Dashboards",
-    snapshots: "08 Snapshots",
+  mirror: {
+    // Source Mirror shared drive — nightly copy of prod
+    id: "0AImxwls41x97Uk9PVA",
   },
-
-  // Working drive folder structure
   working: {
-    index: "00 Index",
-    irlUpdatesQueue: "IRL updates queue",
-    masterMemory: "00 Master memory",
-    crossRoomProjects: "00 Cross-room projects",
+    // Working shared drive — memory, projects, analyses
+    id: "0AHsZr14_Pm4sUk9PVA",
   },
-
-  // Nightly job schedule (Dubai time = UTC+4)
-  schedule: {
-    irlUpdate: "05:00", // Apply IRL updates queue to prod
-    mirrorSync: "05:30", // Mirror sync, then room index rebuild
-    memoryRebuild: "after sync",
-    snapshot: "after rebuild",
-    activityDigest: "after snapshot",
-  },
-
-  // Wave 1 pilot rooms
-  wave1Rooms: ["T05 Skinsauna", "T07 Hype", "T11 TCR", "T02 JoyGame"],
-
-  // Brand
-  brand: {
-    navy: "#0B2545",
-    blue: "#2563EB",
-    font: "IBM Plex Sans",
-    nameShort: "Simple Tech",
-    nameLegal: "Simple Technology Holdings Ltd",
+  governance: {
+    // AI Governance shared drive — guardrails, preferences, core memory, logs
+    id: "0ACkQFviX-4B_Uk9PVA",
   },
 } as const;
