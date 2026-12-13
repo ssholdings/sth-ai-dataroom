@@ -4,7 +4,7 @@
 
 // ---- App config (used by auth.ts) ----
 export const config = {
-  allowedDomain: "simpletechholdings.com",
+  allowedDomains: ["simpletechholdings.com"],
 };
 
 // ---- Email domain restriction ----
